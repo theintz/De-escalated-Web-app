@@ -1,6 +1,6 @@
 {
-  "name": "Relationship Menu",
-  "short_name": "Rel. Menu",
+  "name": "Relationship De-Escalator",
+  "short_name": "De-Escalator",
   "description": "A non-escalator relationship menu for two people: fill it out independently, then compare.",
   "start_url": "./",
   "display": "standalone",

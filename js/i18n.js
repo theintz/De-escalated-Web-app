@@ -10,8 +10,8 @@
 
   const STRINGS = {
     en: {
-      'doc.title': 'Relationship Menu',
-      'app.name': 'Relationship Menu',
+      'doc.title': 'Relationship De-Escalator',
+      'app.name': 'Relationship De-Escalator',
       'app.tagline': 'non-escalator, for two',
       'lang.label': 'Language',
 
@@ -70,8 +70,7 @@
 
       'share.first': 'I filled out the relationship menu. Fill out yours and we can compare our answers:',
       'share.reply': 'Here are my answers to the relationship menu. Open the link to see how they compare with yours:',
-      'share.whatsapp': 'Send via WhatsApp',
-      'share.more': 'Share…',
+      'share.partner': 'Share with your partner',
       'share.linkAria': 'Share link',
       'share.copy': 'Copy link',
       'copied': 'Copied!',
@@ -108,8 +107,8 @@
     },
 
     de: {
-      'doc.title': 'Relationship Menu',
-      'app.name': 'Relationship Menu',
+      'doc.title': 'Relationship De-Escalator',
+      'app.name': 'Relationship De-Escalator',
       'app.tagline': 'ohne Beziehungsrolltreppe, für zwei',
       'lang.label': 'Sprache',
 
@@ -166,10 +165,9 @@
       'btn.restart': 'Neu anfangen',
       'confirm.restart': 'Damit werden deine Antworten und Links aus diesem Browser gelöscht. Speichere vorher deinen Link, falls du ihn noch brauchst. Fortfahren?',
 
-      'share.first': 'Ich habe das Relationship Menu ausgefüllt. Füll deins aus, dann können wir unsere Antworten vergleichen:',
-      'share.reply': 'Hier sind meine Antworten zum Relationship Menu. Öffne den Link, um sie mit deinen zu vergleichen:',
-      'share.whatsapp': 'Per WhatsApp senden',
-      'share.more': 'Teilen …',
+      'share.first': 'Ich habe das Menü im Relationship De-Escalator ausgefüllt. Füll deins aus, dann können wir unsere Antworten vergleichen:',
+      'share.reply': 'Hier sind meine Antworten aus dem Relationship De-Escalator. Öffne den Link, um sie mit deinen zu vergleichen:',
+      'share.partner': 'Mit deiner Partnerperson teilen',
       'share.linkAria': 'Link zum Teilen',
       'share.copy': 'Link kopieren',
       'copied': 'Kopiert!',

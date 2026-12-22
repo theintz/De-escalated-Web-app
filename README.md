@@ -5,7 +5,7 @@ A static web app for two people to fill out a non-escalator relationship menu on
 ## How it works
 
 1. Person A fills out the menu and rates items as **Must have**, **Like to have**, **Maybe** or **Off limits**. Any item can be skipped. A can add up to 10 custom items (60 characters each).
-2. **Get my link** creates a link with A's answers. A sends it with **Send via WhatsApp**, the phone's share sheet, or copy and paste.
+2. **Get my link** creates a link with A's answers. A sends it with **Share with your partner**, which opens the system share menu (or, where there is none, copies the message and link), or by copying the link.
 3. Person B opens the link and goes straight to the form, which includes A's custom items. B can't add more, so both rate the same list. **Show results** reveals the comparison at any time.
 4. The results page has B's link, so B can send their answers back. When A opens it, A goes straight to the results.
 
@@ -38,7 +38,7 @@ The app is in English and German. It starts in English; the EN/DE switch in the 
 
 - `js/i18n.js` holds the interface text for both languages and the German menu: categories, items, answers, result groups and code errors.
 - German items are listed **by slot**, in slot order. When you add an item to `js/menu.js`, add its German text at the same slot. The tests check that every slot has a translation and that both languages have the same strings and placeholders.
-- The German text uses "du" and the gender-neutral "Partnerperson" / "Partnerpersonen". The app name stays English ("Relationship Menu") in both languages.
+- The German text uses "du" and the gender-neutral "Partnerperson" / "Partnerpersonen". The app name stays English ("Relationship De-Escalator") in both languages.
 
 ## Privacy
 

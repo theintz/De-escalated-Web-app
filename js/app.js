@@ -222,15 +222,18 @@
     const message = `${t(state.partnerCode ? 'share.reply' : 'share.first')}\n${link}`;
     container.innerHTML = `
       <div class="actions share">
-        <a class="button primary" href="https://wa.me/?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${esc(t('share.whatsapp'))}</a>
-        ${navigator.share ? `<button type="button" class="secondary" data-share>${esc(t('share.more'))}</button>` : ''}
+        <button type="button" class="primary" data-share>${esc(t('share.partner'))}</button>
       </div>
       <div class="code-box">
         <input readonly value="${esc(link)}" aria-label="${esc(t('share.linkAria'))}">
         <button type="button" class="secondary small-btn" data-copy>${esc(t('share.copy'))}</button>
       </div>`;
-    const share = container.querySelector('[data-share]');
-    if (share) share.onclick = () => navigator.share({ text: message }).catch(() => { /* cancelled */ });
+    // The system share menu where there is one; elsewhere (e.g. Firefox on desktop)
+    // the message and link are copied, ready to paste into any messenger.
+    container.querySelector('[data-share]').onclick = (e) => {
+      if (navigator.share) navigator.share({ text: message }).catch(() => { /* cancelled */ });
+      else copy(message, e.target);
+    };
     container.querySelector('[data-copy]').onclick = (e) => copy(link, e.target);
   }
 
