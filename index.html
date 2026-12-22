@@ -19,7 +19,6 @@
   <!-- Shapes clipped to make the purple overlap of the two circles. -->
   <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
     <clipPath id="clip-logo"><circle cx="28" cy="28" r="24"/></clipPath>
-    <clipPath id="clip-hero"><circle cx="80" cy="80" r="72"/></clipPath>
     <clipPath id="clip-results"><circle cx="46" cy="42" r="40"/></clipPath>
     <clipPath id="clip-match"><circle cx="13" cy="11" r="10"/></clipPath>
     <clipPath id="clip-close"><circle cx="10" cy="11" r="9"/></clipPath>
@@ -47,16 +46,9 @@
     <!-- Intro -->
     <section id="view-intro" class="view">
       <div id="link-error" class="notice error-notice" role="alert" hidden></div>
-      <div class="hero">
-        <svg class="hero-art" width="232" height="160" viewBox="0 0 232 160" aria-hidden="true">
-          <circle cx="80" cy="80" r="72" fill="#1F5FD6"/>
-          <circle cx="152" cy="80" r="72" fill="#F2559A"/>
-          <circle cx="152" cy="80" r="72" fill="#5B2E91" clip-path="url(#clip-hero)"/>
-        </svg>
-        <h1 data-i18n="intro.title">Fill it out alone. Compare together.</h1>
-      </div>
+      <h1 class="visually-hidden" data-i18n="app.name">Relationship Menu</h1>
       <div class="about">
-        <p data-i18n="intro.about">
+        <p class="lead" data-i18n="intro.about">
           This tool is a discussion aid for people in a relationship to identify and discuss their
           personal desires and relationship expectations. It’s only the start of a conversation:
           revisit the menu when circumstances or relationships change.

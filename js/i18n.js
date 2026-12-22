@@ -15,7 +15,6 @@
       'app.tagline': 'non-escalator, for two',
       'lang.label': 'Language',
 
-      'intro.title': 'Fill it out alone. Compare together.',
       'intro.about': 'This tool is a discussion aid for people in a relationship to identify and discuss their personal desires and relationship expectations. It’s only the start of a conversation: revisit the menu when circumstances or relationships change.',
       'intro.step1': 'Fill out the menu. Skip anything you like, and add your own items if something is missing.',
       'intro.step2': 'Send your link to your partner. They fill out the same menu.',
@@ -101,7 +100,6 @@
       'app.tagline': 'ohne Beziehungsrolltreppe, für zwei',
       'lang.label': 'Sprache',
 
-      'intro.title': 'Allein ausfüllen. Gemeinsam vergleichen.',
       'intro.about': 'Dieses Tool hilft Menschen in einer Beziehung, ihre persönlichen Wünsche und Erwartungen an die Beziehung zu erkennen und darüber zu sprechen. Es ist nur der Anfang eines Gesprächs: Schaut euch das Menü wieder an, wenn sich Umstände oder Beziehungen ändern.',
       'intro.step1': 'Füll das Menü aus. Überspring, was du möchtest, und ergänze eigene Punkte, wenn etwas fehlt.',
       'intro.step2': 'Schick deinen Link an deine Partnerperson. Sie füllt dasselbe Menü aus.',
