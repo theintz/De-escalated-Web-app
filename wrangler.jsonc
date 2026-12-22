@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "de-escalated",
+  "compatibility_date": "2026-08-01",
+
+  // Only our own hostname; no *.workers.dev or preview URLs.
+  "workers_dev": false,
+  "preview_urls": false,
+  // A plain route (not a "custom domain"): the hostname is served with the zone's existing
+  // wildcard certificate, so no certificate naming it shows up in public Certificate
+  // Transparency logs. DNS: covered by the zone's proxied wildcard record (*.positiveinfinity.net).
+  "routes": [{ "pattern": "de-escalated.positiveinfinity.net/*", "zone_name": "positiveinfinity.net" }],
+
+  // Static site only, no Worker script. Like the GitHub Pages workflow, only index.html, css/
+  // and js/ are published: they are copied into dist/ before every deploy.
+  "build": { "command": "rm -rf dist && mkdir dist && cp -r index.html css js dist/" },
+  "assets": {
+    "directory": "./dist"
+  }
+}
