@@ -11,9 +11,18 @@
   // Transparency logs. DNS: covered by the zone's proxied wildcard record (*.positiveinfinity.net).
   "routes": [{ "pattern": "de-escalated.positiveinfinity.net/*", "zone_name": "positiveinfinity.net" }],
 
-  // Static site only, no Worker script. Like the GitHub Pages workflow, only index.html, css/
-  // and js/ are published: they are copied into dist/ before every deploy.
-  "build": { "command": "rm -rf dist && mkdir dist && cp -r index.html css js dist/" },
+  // No request logs: Workers Logs is on by default for new Workers and would keep each
+  // request's URL and headers (including the visitor's IP) for days. Traffic totals in
+  // the dashboard's metrics are unaffected.
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+
+  // Static site only, no Worker script. Only the site files (index.html, the manifest,
+  // css/, js/, fonts/, icons/) are copied into dist/ before every deploy.
+  "build": { "command": "rm -rf dist && mkdir dist && cp -r index.html site.webmanifest css js fonts icons dist/" },
   "assets": {
     "directory": "./dist"
   }

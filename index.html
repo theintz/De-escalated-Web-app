@@ -5,118 +5,185 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Relationship Menu</title>
   <meta name="description" content="A non-escalator relationship menu for two people: fill it out independently, then compare.">
+  <meta name="theme-color" content="#EEF0F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14162B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="banner">
-    <h1>Non-Escalator Relationship Menu</h1>
+  <!-- Shapes clipped to make the purple overlap of the two circles. -->
+  <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+    <clipPath id="clip-logo"><circle cx="28" cy="28" r="24"/></clipPath>
+    <clipPath id="clip-hero"><circle cx="80" cy="80" r="72"/></clipPath>
+    <clipPath id="clip-results"><circle cx="46" cy="42" r="40"/></clipPath>
+    <clipPath id="clip-match"><circle cx="13" cy="11" r="10"/></clipPath>
+    <clipPath id="clip-close"><circle cx="10" cy="11" r="9"/></clipPath>
+  </svg>
+
+  <header class="site-header">
+    <div class="brand">
+      <svg class="logo" width="44" height="32" viewBox="0 0 76 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="24" fill="#1F5FD6"/>
+        <circle cx="48" cy="28" r="24" fill="#F2559A"/>
+        <circle cx="48" cy="28" r="24" fill="#5B2E91" clip-path="url(#clip-logo)"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name" data-i18n="app.name">Relationship Menu</span>
+        <span class="brand-tagline" data-i18n="app.tagline">non-escalator, for two</span>
+      </span>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.label">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true"><abbr title="English">EN</abbr></button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false"><abbr title="Deutsch">DE</abbr></button>
+    </div>
   </header>
 
   <main>
     <!-- Intro -->
     <section id="view-intro" class="view">
       <div id="link-error" class="notice error-notice" role="alert" hidden></div>
+      <div class="hero">
+        <svg class="hero-art" width="232" height="160" viewBox="0 0 232 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="72" fill="#1F5FD6"/>
+          <circle cx="152" cy="80" r="72" fill="#F2559A"/>
+          <circle cx="152" cy="80" r="72" fill="#5B2E91" clip-path="url(#clip-hero)"/>
+        </svg>
+        <h1 data-i18n="intro.title">Fill it out alone. Compare together.</h1>
+      </div>
       <div class="about">
-        <p>
+        <p data-i18n="intro.about">
           This tool is a discussion aid for people in a relationship to identify and discuss their
-          personal desires and relationship expectations. It's only the start of a conversation:
+          personal desires and relationship expectations. It’s only the start of a conversation:
           revisit the menu when circumstances or relationships change.
         </p>
         <ol class="steps">
-          <li>Fill out the menu. Skip anything you like, and add your own items if something is missing.</li>
-          <li>Send your link to your partner. They fill out the same menu.</li>
-          <li>You both see where your answers match.</li>
+          <li data-i18n="intro.step1">Fill out the menu. Skip anything you like, and add your own items if something is missing.</li>
+          <li data-i18n="intro.step2">Send your link to your partner. They fill out the same menu.</li>
+          <li data-i18n="intro.step3">You both see where your answers match.</li>
         </ol>
-        <p class="muted small">
+        <p class="muted small" data-i18n="intro.privacy">
           Nothing is stored on a server. Your answers live only in your link and in this browser.
           Anyone who has your link can see your answers, so only share it with your partner.
         </p>
       </div>
-      <h2 class="guide-title">The four answers</h2>
-      <div id="intro-guide" class="rating-guide"></div>
       <div class="actions">
-        <button id="btn-start" class="primary" type="button">Fill out the menu</button>
-        <button id="btn-have-code" class="secondary" type="button">I have a code</button>
+        <button id="btn-start" class="primary" type="button" data-i18n="btn.start">Fill out the menu</button>
+        <button id="btn-have-code" class="secondary" type="button" data-i18n="btn.haveCode">I have a code</button>
       </div>
+      <h2 class="guide-title" data-i18n="guide.title">The four answers</h2>
+      <div id="intro-guide" class="rating-guide"></div>
     </section>
 
     <!-- Form -->
     <section id="view-form" class="view" hidden>
       <div id="form-notice" class="notice" hidden>
-        <strong>Your partner has shared their answers.</strong>
-        Fill out your menu to see how they compare. You can skip items and show the results at any time.
+        <strong data-i18n="form.noticeTitle">Your partner has shared their answers.</strong>
+        <span data-i18n="form.noticeBody">Fill out your menu to see how they compare. You can skip items and show the results at any time.</span>
         <details>
-          <summary>What is this?</summary>
+          <summary data-i18n="form.noticeMore">What is this?</summary>
           <div id="form-about"></div>
         </details>
       </div>
-      <div class="rating-guide" id="legend" aria-label="What the answers mean"></div>
+      <div class="rating-guide compact" id="legend" aria-label="What the answers mean" data-i18n-aria="guide.aria"></div>
       <form id="menu-form"></form>
       <div class="actions sticky">
-        <span id="progress" class="muted small"></span>
+        <div class="progress">
+          <span id="progress" class="muted small"></span>
+          <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+        </div>
         <button id="btn-submit" class="primary" type="button">Get my link</button>
       </div>
     </section>
 
     <!-- My link -->
     <section id="view-code" class="view" hidden>
-      <h2>Your link</h2>
-      <p>Send the link to your partner. Opening it lets them fill out their menu and then compare.</p>
+      <h2 data-i18n="code.title">Your link</h2>
+      <p data-i18n="code.intro">Send the link to your partner. Opening it lets them fill out their menu and then compare.</p>
       <div id="code-share"></div>
       <div id="short-code">
-        <p class="muted small">Or send just the code. They can enter it after filling out their own menu.</p>
+        <p class="muted small" data-i18n="code.or">Or send just the code. They can enter it after filling out their own menu.</p>
         <div class="code-box">
           <code id="my-code"></code>
-          <button id="btn-copy-code" class="secondary small-btn" type="button">Copy code</button>
+          <button id="btn-copy-code" class="secondary small-btn" type="button" data-i18n="code.copy">Copy code</button>
         </div>
       </div>
-      <p id="custom-note" class="muted small" hidden>
+      <p id="custom-note" class="muted small" hidden data-i18n="code.customNote">
         Your menu includes custom items, so share the link: it carries them to your partner.
       </p>
-      <p class="muted small">Keep your link too. You can use it to come back to your answers later.</p>
+      <p class="muted small" data-i18n="code.keep">Keep your link too. You can use it to come back to your answers later.</p>
       <div class="actions">
-        <button id="btn-to-compare" class="primary" type="button">Enter partner's code</button>
-        <button id="btn-edit" class="secondary" type="button">Edit my answers</button>
+        <button id="btn-to-compare" class="primary" type="button" data-i18n="btn.toCompare">Enter partner’s code</button>
+        <button id="btn-edit" class="secondary" type="button" data-i18n="btn.editAnswers">Edit my answers</button>
       </div>
     </section>
 
     <!-- Compare -->
     <section id="view-compare" class="view" hidden>
-      <h2>Compare</h2>
-      <p class="muted small">Paste a code or a whole link.</p>
-      <form id="compare-form" novalidate>
-        <label for="input-mine">Your code</label>
+      <h2 data-i18n="compare.title">Compare</h2>
+      <p class="muted small" data-i18n="compare.hint">Paste a code or a whole link.</p>
+      <form id="compare-form" class="card" novalidate>
+        <label for="input-mine" data-i18n="compare.mine">Your code</label>
         <input id="input-mine" autocomplete="off" spellcheck="false" placeholder="2XXXX-XXXXX-…">
-        <label for="input-theirs">Your partner's code</label>
+        <label for="input-theirs" data-i18n="compare.theirs">Your partner’s code</label>
         <input id="input-theirs" autocomplete="off" spellcheck="false" placeholder="2XXXX-XXXXX-…">
         <p id="compare-error" class="error" role="alert" hidden></p>
         <div class="actions">
-          <button class="primary" type="submit">Show results</button>
-          <button id="btn-compare-back" class="secondary" type="button">Back</button>
+          <button class="primary" type="submit" data-i18n="btn.showResults">Show results</button>
+          <button id="btn-compare-back" class="secondary" type="button" data-i18n="btn.back">Back</button>
         </div>
       </form>
     </section>
 
     <!-- Results -->
     <section id="view-results" class="view" hidden>
-      <h2>Results</h2>
-      <div class="share-box">
-        <strong>Share your answers</strong>
-        <p class="muted small">Your partner needs your link to see these results too.</p>
-        <div id="results-share"></div>
+      <h2 class="visually-hidden" data-i18n="results.title">Results</h2>
+      <div class="results-hero">
+        <svg class="results-art" width="132" height="84" viewBox="0 0 132 84" aria-hidden="true">
+          <circle cx="46" cy="42" r="40" fill="#1F5FD6"/>
+          <circle cx="86" cy="42" r="40" fill="#F2559A"/>
+          <circle cx="86" cy="42" r="40" fill="#5B2E91" clip-path="url(#clip-results)"/>
+        </svg>
+        <p><span id="match-count" class="match-count"></span> <span id="match-label"></span></p>
       </div>
-      <p class="muted small">Tap a category to filter. This is a starting point for a conversation, not a verdict.</p>
+      <p class="muted small" data-i18n="results.filterHint">Tap a group to filter. This is a starting point for a conversation, not a verdict.</p>
       <div id="summary" class="summary"></div>
       <div id="results"></div>
+      <div class="share-box card">
+        <strong data-i18n="results.shareTitle">Share your answers</strong>
+        <p class="muted small" data-i18n="results.shareHint">Your partner needs your link to see these results too.</p>
+        <div id="results-share"></div>
+      </div>
       <div class="actions">
-        <button id="btn-results-edit" class="secondary" type="button">Edit my answers</button>
-        <button id="btn-print" class="secondary" type="button">Print</button>
-        <button id="btn-restart" class="secondary" type="button">Start over</button>
+        <button id="btn-results-edit" class="secondary" type="button" data-i18n="btn.editAnswers">Edit my answers</button>
+        <button id="btn-print" class="secondary" type="button" data-i18n="btn.print">Print</button>
+        <button id="btn-restart" class="secondary" type="button" data-i18n="btn.restart">Start over</button>
       </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <span data-i18n="footer.note">No accounts, no tracking. Your answers stay in your link.</span>
+    <button id="btn-privacy" class="link-btn" type="button" data-i18n="footer.privacy">Privacy</button>
+  </footer>
+
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-body">
+      <h2 id="privacy-title" tabindex="-1" autofocus data-i18n="privacy.title">Privacy</h2>
+      <div id="privacy-text" data-i18n-html="privacy.body"></div>
+      <div class="actions">
+        <button id="btn-delete-data" class="secondary danger" type="button" data-i18n="privacy.delete">Delete my data from this device</button>
+        <button id="btn-privacy-close" class="primary" type="button" data-i18n="privacy.close">Close</button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="js/menu.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

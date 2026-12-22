@@ -168,6 +168,11 @@
   const BODY_LENGTH = Math.ceil((ITEM_COUNT * Math.log2(5)) / 5);
   const PRIME = 1021;
 
+  // User-facing errors carry a code, so the app can show them in the reader's language.
+  function fail(code, message, details) {
+    return Object.assign(new Error(message), { code }, details);
+  }
+
   function weakChecksum(digits) {
     let sum = 0;
     for (let i = 0; i < digits.length; i++) sum += (i + 1) * ALPHABET.indexOf(digits[i]);
@@ -252,14 +257,14 @@
   }
 
   function decodeAnswers(c, format) {
-    if (!c) throw new Error('Please enter a code.');
-    if (!format) throw new Error('This code is from a different version of the menu.');
+    if (!c) throw fail('empty', 'Please enter a code.');
+    if (!format) throw fail('version', 'This code is from a different version of the menu.');
     if (c.length !== 1 + BODY_LENGTH + format.checkLength) {
-      throw new Error('This code has the wrong length. Check for missing or extra characters.');
+      throw fail('length', 'This code has the wrong length. Check for missing or extra characters.');
     }
-    for (const ch of c) if (ALPHABET.indexOf(ch) < 0) throw new Error(`“${ch}” is not a valid character.`);
+    for (const ch of c) if (ALPHABET.indexOf(ch) < 0) throw fail('char', `“${ch}” is not a valid character.`, { char: ch });
     const raw = c.slice(0, 1 + BODY_LENGTH);
-    if (format.check(raw) !== c.slice(raw.length)) throw new Error('This code contains a typo. Please check it.');
+    if (format.check(raw) !== c.slice(raw.length)) throw fail('typo', 'This code contains a typo. Please check it.');
     let n = 0n;
     for (const ch of raw.slice(1)) n = n * 32n + BigInt(ALPHABET.indexOf(ch));
     const answers = [];
@@ -267,12 +272,12 @@
       answers.push(Number(n % 5n));
       n /= 5n;
     }
-    if (n !== 0n) throw new Error('This code is not valid.');
+    if (n !== 0n) throw fail('invalid', 'This code is not valid.');
     return answers;
   }
 
   function decodeCustom(part, format) {
-    const damaged = new Error('This link is incomplete or damaged. Ask for it to be sent again.');
+    const damaged = fail('damaged', 'This link is incomplete or damaged. Ask for it to be sent again.');
     const b64 = part.slice(0, -format.checkLength);
     if (!b64 || format.textCheck(b64) !== part.slice(b64.length)) throw damaged;
     let text;
@@ -329,21 +334,22 @@
     const counts = Object.fromEntries(Object.keys(TIERS).map((k) => [k, 0]));
     const theirCustom = new Map(theirs.custom.map((c) => [customKey(c), c]));
     const myKeys = new Set(mine.custom.map(customKey));
-    const row = (item, a, b, custom) => {
-      const r = { item, mine: a, theirs: b, tier: tier(a, b), custom };
+    // slot: the fixed item's slot, or null for a custom item.
+    const row = (item, slot, a, b, custom) => {
+      const r = { item, slot, mine: a, theirs: b, tier: tier(a, b), custom };
       counts[r.tier]++;
       return r;
     };
     const categories = CATEGORIES.map((cat, ci) => {
-      const rows = cat.items.map((item) => row(item.text, mine.answers[item.slot], theirs.answers[item.slot], false));
+      const rows = cat.items.map((item) => row(item.text, item.slot, mine.answers[item.slot], theirs.answers[item.slot], false));
       for (const c of mine.custom.filter((c) => c.category === ci)) {
         const t = theirCustom.get(customKey(c));
-        rows.push(row(c.text, c.rating, t ? t.rating : NONE, true));
+        rows.push(row(c.text, null, c.rating, t ? t.rating : NONE, true));
       }
       for (const c of theirs.custom.filter((c) => c.category === ci && !myKeys.has(customKey(c)))) {
-        rows.push(row(c.text, NONE, c.rating, true));
+        rows.push(row(c.text, null, NONE, c.rating, true));
       }
-      return { title: cat.title, rows };
+      return { index: ci, title: cat.title, rows };
     });
     return { categories, counts };
   }
