@@ -160,8 +160,21 @@
 
   <footer class="site-footer">
     <span data-i18n="footer.note">No accounts, no tracking. Your answers stay in your link.</span>
-    <button id="btn-privacy" class="link-btn" type="button" data-i18n="footer.privacy">Privacy</button>
+    <span class="footer-links">
+      <button id="btn-tech" class="link-btn" type="button" data-i18n="footer.tech">Technical details</button>
+      <button id="btn-privacy" class="link-btn" type="button" data-i18n="footer.privacy">Privacy</button>
+    </span>
   </footer>
+
+  <dialog id="tech-dialog" aria-labelledby="tech-title">
+    <div class="dialog-body">
+      <h2 id="tech-title" tabindex="-1" autofocus data-i18n="tech.title">Technical details</h2>
+      <div data-i18n-html="tech.body"></div>
+      <div class="actions">
+        <button class="primary" type="button" data-close data-i18n="privacy.close">Close</button>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="privacy-dialog" aria-labelledby="privacy-title">
     <div class="dialog-body">

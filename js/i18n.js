@@ -77,6 +77,19 @@
       'copied': 'Copied!',
       'linkError': 'The link you opened doesn’t work: {msg}',
 
+      'footer.tech': 'Technical details',
+      'tech.title': 'Technical details',
+      'tech.body': `
+        <h3>Static files, no server</h3>
+        <p>The app is one HTML page, one stylesheet and three plain JavaScript files: no framework, no libraries, no build step. Cloudflare serves them as static files. There is no backend and no database, and fonts and icons come from this domain too. The code isn’t minified, so your browser’s developer tools show it as written.</p>
+        <h3>Answers as a code</h3>
+        <p>Each of the 79 items has five possible states: unanswered or one of the four answers. The app reads all of them together as a single base-5 number, about 183 bits, and writes it in Crockford base32, which leaves out I, L, O and U so codes are easy to read and type. A version digit goes in front and two check characters at the end: 40 characters, shown in groups of five.</p>
+        <p>The check characters hold the number modulo the prime 1021. That catches every single mistyped character and every swap of two neighbouring characters. When you type a code, lowercase letters, dashes, O for zero and I or L for one are all accepted.</p>
+        <p>Items you add yourself follow after a dot: one line per item with category, answer and text, as UTF-8 in base64url, with check characters of their own. That makes the code too long to type, so it is only shared as a link.</p>
+        <h3>Links</h3>
+        <p>A link is this page’s address, then <code>#</code> and the code. Browsers don’t send the part after <code>#</code> to the server. When a link opens, the app reads the code and removes it from the address bar.</p>
+        <h3>Comparing</h3>
+        <p>The comparison runs in your browser. Both codes are decoded and every item is grouped by its pair of answers: match (same answer), close (must have vs. like to have), discuss (at least one maybe), conflict (wanted vs. off limits) or unanswered. Items you added yourself are matched by category and text.</p>`,
       'footer.privacy': 'Privacy',
       'footer.note': 'No accounts, no tracking. Your answers stay in your link.',
       'privacy.title': 'Privacy',
@@ -162,6 +175,19 @@
       'copied': 'Kopiert!',
       'linkError': 'Der geöffnete Link funktioniert nicht: {msg}',
 
+      'footer.tech': 'Technische Details',
+      'tech.title': 'Technische Details',
+      'tech.body': `
+        <h3>Statische Dateien, kein Server</h3>
+        <p>Die App besteht aus einer HTML-Seite, einem Stylesheet und drei schlichten JavaScript-Dateien: kein Framework, keine Bibliotheken, kein Build-Schritt. Cloudflare liefert sie als statische Dateien aus. Es gibt kein Backend und keine Datenbank, und auch Schriften und Icons kommen von dieser Domain. Der Code ist nicht minifiziert, die Entwicklertools deines Browsers zeigen ihn also so, wie er geschrieben wurde.</p>
+        <h3>Antworten als Code</h3>
+        <p>Jeder der 79 Punkte hat fünf mögliche Zustände: unbeantwortet oder eine der vier Antworten. Die App liest alle zusammen als eine einzige Zahl zur Basis 5, rund 183 Bit, und schreibt sie in Crockford-Base32. Darin fehlen I, L, O und U, damit sich Codes leicht lesen und abtippen lassen. Vorne steht eine Versionsziffer, hinten zwei Prüfzeichen: 40 Zeichen, angezeigt in Fünfergruppen.</p>
+        <p>Die Prüfzeichen enthalten die Zahl modulo der Primzahl 1021. Damit fällt jedes einzelne falsch getippte Zeichen auf und jede Vertauschung zweier benachbarter Zeichen. Beim Abtippen werden Kleinbuchstaben, Bindestriche, O statt Null und I oder L statt Eins akzeptiert.</p>
+        <p>Eigene Punkte stehen im Code hinter einem „.“: eine Zeile pro Punkt mit Kategorie, Antwort und Text, als UTF-8 in Base64url, mit eigenen Prüfzeichen. Dadurch wird der Code zu lang zum Abtippen und wird nur als Link geteilt.</p>
+        <h3>Links</h3>
+        <p>Ein Link ist die Adresse dieser Seite, dann <code>#</code> und der Code. Den Teil nach <code>#</code> senden Browser nicht an den Server. Beim Öffnen eines Links liest die App den Code und entfernt ihn aus der Adresszeile.</p>
+        <h3>Vergleichen</h3>
+        <p>Der Vergleich läuft in deinem Browser. Beide Codes werden decodiert und jeder Punkt nach seinem Antwortpaar eingeordnet: einig (gleiche Antwort), nah dran (muss sein vs. wäre schön), besprechen (mindestens ein „vielleicht“), Konflikt (gewünscht vs. tabu) oder unbeantwortet. Eigene Punkte werden über Kategorie und Text zugeordnet.</p>`,
       'footer.privacy': 'Datenschutz',
       'footer.note': 'Keine Konten, kein Tracking. Deine Antworten bleiben in deinem Link.',
       'privacy.title': 'Datenschutz',

@@ -179,6 +179,8 @@ main { padding-top: 8px; padding-bottom: 24px; }
   font-size: 0.9rem;
   color: var(--muted);
 }
+.footer-links { display: flex; gap: 20px; }
+.dialog-body code { font-size: 0.95em; overflow-wrap: anywhere; }
 .link-btn {
   font: 700 0.9rem var(--body);
   color: var(--heading);

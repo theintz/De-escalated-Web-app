@@ -387,12 +387,14 @@
     location.reload();
   });
 
-  // ---- privacy ----
-  const privacy = $('privacy-dialog');
-  $('btn-privacy').addEventListener('click', () => privacy.showModal());
-  $('btn-privacy-close').addEventListener('click', () => privacy.close());
-  // A click on the backdrop (outside the dialog's content) closes it too.
-  privacy.addEventListener('click', (e) => { if (e.target === privacy) privacy.close(); });
+  // ---- footer dialogs ----
+  [['btn-privacy', 'privacy-dialog'], ['btn-tech', 'tech-dialog']].forEach(([button, id]) => {
+    const dialog = $(id);
+    $(button).addEventListener('click', () => dialog.showModal());
+    dialog.querySelectorAll('[data-close], #btn-privacy-close').forEach((b) => b.addEventListener('click', () => dialog.close()));
+    // A click on the backdrop (outside the dialog's content) closes it too.
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  });
   $('btn-delete-data').addEventListener('click', () => {
     if (!confirm(t('privacy.deleteConfirm'))) return;
     store.clear();
